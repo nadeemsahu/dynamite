@@ -1,0 +1,12 @@
+# Legacy archives & backups
+*.zip
+*.bak
+
+# User-specific runtime settings
+quickshell/dynamite/settings.json
+
+# OS / Editor / Cache
+.DS_Store
+*.log
+*.swp
+*~

@@ -1,0 +1,15 @@
+singleton Theme 1.0 Theme.qml
+Backend 1.0 Backend.qml
+DynamicIsland 1.0 DynamicIsland.qml
+StatusCircle 1.0 StatusCircle.qml
+ClockCalendarCard 1.0 ClockCalendarCard.qml
+MediaPopup 1.0 MediaPopup.qml
+ClipboardCard 1.0 ClipboardCard.qml
+OsdsAndPolkit 1.0 OsdsAndPolkit.qml
+ControlCenter 1.0 ControlCenter.qml
+ControlCenterTiles 1.0 ControlCenterTiles.qml
+ControlCenterSubPages 1.0 ControlCenterSubPages.qml
+MediaCard 1.0 MediaCard.qml
+SliderRow 1.0 SliderRow.qml
+Toggle 1.0 Toggle.qml
+SettingsWindow 1.0 SettingsWindow.qml
