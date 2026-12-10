@@ -1126,6 +1126,27 @@ Item {
     }
     function lockNow() { closePopup(); if (!lockProc.running) lockProc.running = true; }
 
+    // Dynamic Hyprland layer blur rules for Liquid Glass (supports Hyprland 0.57+ Lua eval & classic layerrule)
+    function applyGlassBlurRules() {
+        glassBlurProc.enable = Theme.liquidGlass;
+        if (glassBlurProc.running) glassBlurProc.running = false;
+        glassBlurProc.running = true;
+    }
+
+    Connections {
+        target: Theme
+        function onLiquidGlassChanged() { root.applyGlassBlurRules(); }
+    }
+
+    Process {
+        id: glassBlurProc
+        property bool enable: false
+        command: ["sh", "-c", enable
+            ? "hyprctl eval 'hl.layer_rule({ match = { namespace = \"dynamite-island\" }, blur = true, ignore_alpha = 0.30 }); hl.layer_rule({ match = { namespace = \"dynamite-settings\" }, blur = true, ignore_alpha = 0.30 })' >/dev/null 2>&1 || { hyprctl keyword layerrule 'blur, dynamite-island'; hyprctl keyword layerrule 'ignorealpha 0.30, dynamite-island'; hyprctl keyword layerrule 'blur, dynamite-settings'; hyprctl keyword layerrule 'ignorealpha 0.30, dynamite-settings'; } >/dev/null 2>&1 || true"
+            : "hyprctl eval 'hl.layer_rule({ match = { namespace = \"dynamite-island\" }, blur = false }); hl.layer_rule({ match = { namespace = \"dynamite-settings\" }, blur = false })' >/dev/null 2>&1 || true"]
+        stdout: StdioCollector {}
+    }
+
     Process {
         id: monitorsProc
         command: ["hyprctl", "monitors", "-j"]
@@ -1406,6 +1427,8 @@ Item {
             var d = JSON.parse(raw);
             if (d.themeId) Theme.themeId = d.themeId;
             if (typeof d.customAccent === "string") Theme.customAccent = d.customAccent;
+            if (typeof d.liquidGlass === "boolean") Theme.liquidGlass = d.liquidGlass;
+            if (typeof d.glassOpacity === "number") Theme.glassOpacity = Math.max(0.32, Math.min(0.85, d.glassOpacity));
             if (typeof d.notchMode === "boolean") Theme.notchMode = d.notchMode;
             if (typeof d.reserveTopSpace === "boolean") Theme.reserveTopSpace = d.reserveTopSpace;
             if (typeof d.barHeight === "number") Theme.barHeight = d.barHeight;
@@ -1452,6 +1475,8 @@ Item {
             var payload = JSON.stringify({
                 themeId: Theme.themeId,
                 customAccent: Theme.customAccent,
+                liquidGlass: Theme.liquidGlass,
+                glassOpacity: Theme.glassOpacity,
                 notchMode: Theme.notchMode,
                 reserveTopSpace: Theme.reserveTopSpace,
                 barHeight: Theme.barHeight,
@@ -1517,5 +1542,6 @@ Item {
         if (!batteryFallbackProc.running) batteryFallbackProc.running = true;
         settingsFile.reload();
         rebuildNotifications();
+        applyGlassBlurRules();
     }
 }

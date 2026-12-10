@@ -32,12 +32,14 @@ Item {
         target: Theme
         function onThemeIdChanged() { if (root.visible) ringCanvas.requestPaint(); }
         function onCustomAccentChanged() { if (root.visible) ringCanvas.requestPaint(); }
+        function onLiquidGlassChanged() { if (root.visible) ringCanvas.requestPaint(); }
     }
 
+    // Transparent: parent rightShell already paints Theme.shell + GlassOverlay so glass opacity never double-darkens
     Rectangle {
         anchors.fill: parent
         radius: width / 2
-        color: Theme.shell
+        color: "transparent"
         border.width: 0
     }
 

@@ -210,7 +210,7 @@ PanelWindow {
         blur: 32
         spread: 2
         offset: Qt.vector2d(0, 10)
-        color: "#b0000000"
+        color: Theme.liquidGlass ? "#42000000" : "#b0000000"
     }
 
     // Centered Settings Card
@@ -223,6 +223,8 @@ PanelWindow {
         color: Theme.shell
         border.width: 0
         clip: true
+
+        GlassOverlay { strong: true }
 
         // Absorb clicks inside the card
         MouseArea { anchors.fill: parent }
@@ -800,6 +802,44 @@ PanelWindow {
                                                     }
                                                 }
                                             }
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Liquid Glass Material Controls
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: glassCol.implicitHeight + 28
+                                radius: 18
+                                color: Theme.panel
+                                border.color: Theme.cardBorder
+                                border.width: 1
+
+                                ColumnLayout {
+                                    id: glassCol
+                                    anchors.fill: parent
+                                    anchors.margins: 14
+                                    spacing: 12
+
+                                    SettingToggle {
+                                        label: "Liquid Glass"
+                                        subtitle: "Real Hyprland backdrop blur, specular rim & refractive glass sheen"
+                                        checked: Theme.liquidGlass
+                                        onToggled: function(on) {
+                                            Theme.liquidGlass = on;
+                                            backend.saveSettings();
+                                        }
+                                    }
+
+                                    SettingSlider {
+                                        visible: Theme.liquidGlass
+                                        label: "Glass opacity"
+                                        value: Math.round(Theme.glassOpacity * 100)
+                                        minVal: 32; maxVal: 85; step: 1; unit: "%"
+                                        onValueEdited: function(v) {
+                                            Theme.glassOpacity = Math.round(v) / 100.0;
+                                            backend.saveSettings();
                                         }
                                     }
                                 }

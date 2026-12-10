@@ -106,7 +106,7 @@ PanelWindow {
         blur: 22
         spread: 1
         offset: Qt.vector2d(0, 6)
-        color: "#9a000000"
+        color: Theme.liquidGlass ? "#3d000000" : "#9a000000"
         visible: !Theme.notchMode
     }
 
@@ -168,6 +168,8 @@ PanelWindow {
         Behavior on y {
             NumberAnimation { duration: Theme.animDuration(180); easing.type: Easing.OutCubic }
         }
+
+        GlassOverlay {}
 
         // Idle Center Row: Clock + optional live REC / Focus Timer / Caffeine micro-badges
         Row {
@@ -375,7 +377,7 @@ PanelWindow {
         blur: 22
         spread: 1
         offset: Qt.vector2d(0, 6)
-        color: "#9a000000"
+        color: Theme.liquidGlass ? "#3d000000" : "#9a000000"
         visible: leftShell.visible && !Theme.notchMode
     }
 
@@ -410,6 +412,8 @@ PanelWindow {
         }
 
         // Idle Album Art Bubble — pinned to top-right barHeight box so it never shifts/stretches while morphing
+        GlassOverlay {}
+
         Item {
             anchors.top: parent.top
             anchors.right: parent.right
@@ -547,7 +551,7 @@ PanelWindow {
         blur: 22
         spread: 1
         offset: Qt.vector2d(0, 6)
-        color: "#9a000000"
+        color: Theme.liquidGlass ? "#3d000000" : "#9a000000"
         visible: rightShell.visible && !Theme.notchMode
     }
 
@@ -582,6 +586,8 @@ PanelWindow {
         }
 
         // Fixed barHeight x barHeight so Canvas NEVER repaints when Control Center morphs!
+        GlassOverlay {}
+
         StatusCircle {
             anchors.top: parent.top
             anchors.left: parent.left

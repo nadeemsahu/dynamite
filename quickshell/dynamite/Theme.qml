@@ -7,9 +7,11 @@ import QtQuick
 QtObject {
     id: root
 
-    // ---------- Active Theme Preset & Custom Accent Override ----------
+    // ---------- Active Theme Preset, Custom Accent & Liquid Glass ----------
     property string themeId: "gruvbox-material"
     property string customAccent: ""      // "" = use active preset accent; "#RRGGBB" = override
+    property bool liquidGlass: false
+    property real glassOpacity: 0.46      // 0.25..0.85 (kept above Hyprland ignore_alpha 0.30)
 
     readonly property var accentSwatches: [
         { name: "Default",  hex: "" },
@@ -149,6 +151,27 @@ QtObject {
             track: "#090910",
             toggleOff: "#2d2e40",
             swatches: ["#f38ba8", "#fab387", "#f9e2af", "#a6e3a1", "#89b4fa", "#cba6f7"]
+        },
+        {
+            id: "liquid-glass",
+            name: "liquid-glass",
+            label: "Liquid Glass",
+            shell: "#0c1322",
+            panel: "#0f1728",
+            card: "#1c273d",
+            cardHover: "#283754",
+            cardBorder: "#38ffffff",
+            panelBorder: "#54ffffff",
+            text: "#f4f8ff",
+            textDim: "#bfd0e8",
+            textFaint: "#869ab8",
+            accent: "#89dceb",
+            accentDim: "#4089dceb",
+            accentText: "#07161f",
+            danger: "#ff7b89",
+            track: "#080d18",
+            toggleOff: "#33425c",
+            swatches: ["#e0f2fe", "#89dceb", "#7aa2f7", "#cba6f7", "#f5c2e7", "#ffffff"]
         }
     ]
 
@@ -159,29 +182,34 @@ QtObject {
         return presets[0];
     }
 
-    // ---------- Semantic Color Tokens ----------
-    readonly property color shell: activePreset.shell
-    readonly property color panel: activePreset.panel
-    readonly property color card: activePreset.card
-    readonly property color cardHover: activePreset.cardHover
-    readonly property color cardBorder: activePreset.cardBorder
-    readonly property color panelBorder: activePreset.panelBorder
-    readonly property color hover: "#14ffffff"
+    // ---------- Semantic Color Tokens (Solid vs Liquid Glass) ----------
+    readonly property color _basePanel: activePreset.panel
+    readonly property color shell: liquidGlass
+        ? Qt.rgba(_basePanel.r, _basePanel.g, _basePanel.b, Math.max(0.32, Math.min(0.88, glassOpacity)))
+        : activePreset.shell
+    readonly property color panel: liquidGlass
+        ? Qt.rgba(_basePanel.r, _basePanel.g, _basePanel.b, Math.max(0.38, Math.min(0.90, glassOpacity + 0.14)))
+        : activePreset.panel
+    readonly property color card: liquidGlass ? Qt.rgba(1, 1, 1, 0.09) : activePreset.card
+    readonly property color cardHover: liquidGlass ? Qt.rgba(1, 1, 1, 0.17) : activePreset.cardHover
+    readonly property color cardBorder: liquidGlass ? Qt.rgba(1, 1, 1, 0.24) : activePreset.cardBorder
+    readonly property color panelBorder: liquidGlass ? Qt.rgba(1, 1, 1, 0.38) : activePreset.panelBorder
+    readonly property color hover: liquidGlass ? "#22ffffff" : "#14ffffff"
 
     readonly property color text: activePreset.text
     readonly property color textDim: activePreset.textDim
     readonly property color textFaint: activePreset.textFaint
 
     readonly property color accent: customAccent !== "" ? customAccent : activePreset.accent
-    readonly property color accentDim: Qt.rgba(accent.r, accent.g, accent.b, 0.22)
+    readonly property color accentDim: Qt.rgba(accent.r, accent.g, accent.b, liquidGlass ? 0.30 : 0.22)
     readonly property color accentText: {
         var lum = 0.299 * accent.r + 0.587 * accent.g + 0.114 * accent.b;
         return lum > 0.45 ? "#121110" : "#f5f5f5";
     }
     readonly property color danger: activePreset.danger
 
-    readonly property color track: activePreset.track
-    readonly property color toggleOff: activePreset.toggleOff
+    readonly property color track: liquidGlass ? Qt.rgba(0, 0, 0, 0.30) : activePreset.track
+    readonly property color toggleOff: liquidGlass ? Qt.rgba(1, 1, 1, 0.20) : activePreset.toggleOff
 
     // ---------- Bar & Island Live Geometry (matching showcase video frame_05_30) ----------
     property bool notchMode: false
@@ -205,7 +233,7 @@ QtObject {
     // Panel widths
     property int calendarWidth: 360
     property int mediaPopupWidth: 440
-    property int themeSwitcherWidth: 640
+    property int themeSwitcherWidth: 720
     property int clipboardWidth: 460
     property int notificationWidth: 400
     property int polkitWidth: 420
@@ -236,12 +264,19 @@ QtObject {
     }
 
     function applyTheme(id) {
+        if (id === "liquid-glass") {
+            liquidGlass = true;
+        } else if (themeId === "liquid-glass") {
+            liquidGlass = false;
+        }
         themeId = id;
     }
 
     function resetDefaults() {
         themeId = "gruvbox-material";
         customAccent = "";
+        liquidGlass = false;
+        glassOpacity = 0.46;
         notchMode = false;
         reserveTopSpace = true;
         barHeight = 33;
@@ -258,7 +293,7 @@ QtObject {
         showHoverWorkspaces = false;
         calendarWidth = 360;
         mediaPopupWidth = 440;
-        themeSwitcherWidth = 640;
+        themeSwitcherWidth = 720;
         clipboardWidth = 460;
         notificationWidth = 400;
         albumTintStrength = 0.44;

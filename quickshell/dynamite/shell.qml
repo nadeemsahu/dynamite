@@ -54,6 +54,14 @@ ShellRoot {
             Theme.customAccent = hex;
             backendService.saveSettings();
         }
+        function toggleLiquidGlass(): void {
+            Theme.liquidGlass = !Theme.liquidGlass;
+            backendService.saveSettings();
+        }
+        function setLiquidGlass(enabled: bool): void {
+            Theme.liquidGlass = enabled;
+            backendService.saveSettings();
+        }
         function addTile(id: string): void { backendService.addTile(id); }
         function removeTile(id: string): void { backendService.removeTile(id); }
         function resetLayout(): void { backendService.resetLayout(); }

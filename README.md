@@ -2,13 +2,20 @@
 
 A smooth, 144 Hz-optimized **3-Satellite Dynamic Island** built in QML for **Hyprland** and **Quickshell**, inspired by saneAspect's Dynamite showcase (*"My Quickshell Dynamic Island just got 10x better."*).
 
-Featuring pure `#000000` pills with single-pass `RectangularShadow` depth, zero per-frame Wayland surface resizes, clean top window clearance (`exclusiveZone`), tactile scroll & click gestures, a modular drag-and-resize Bento Control Center, drill-down hardware sub-pages, 6 live themes + custom accent overrides, and zero-lag spring morphs.
+Featuring pure `#000000` pills with single-pass `RectangularShadow` depth, an optional **Liquid Glass** refractive blur mode (real Hyprland Kawase vibrancy backdrop blur + specular rim bevel), zero per-frame Wayland surface resizes, clean top window clearance (`exclusiveZone`), tactile scroll & click gestures, a modular drag-and-resize Bento Control Center, drill-down hardware sub-pages, 7 live themes + custom accent overrides, and zero-lag spring morphs.
 
 ---
 
 ## Screenshots
 
-### Idle 3-Satellite Island (with Clean Top Clearance)
+### Liquid Glass Mode (Real Hyprland Kawase Blur + Specular Rim)
+![Liquid Glass Idle Island](assets/screenshots/11-liquid-glass-idle.png)
+
+| Liquid Glass Control Center | Liquid Glass Settings & Appearance |
+| :---: | :---: |
+| ![Liquid Glass Control Center](assets/screenshots/12-liquid-glass-cc.png) | ![Liquid Glass Settings](assets/screenshots/15-liquid-glass-settings.png) |
+
+### Classic Pitch-Black Mode — Idle 3-Satellite Island
 ![Idle Dynamic Island](assets/screenshots/01-idle.png)
 
 ### Modular Bento Control Center — Gruvbox Material & Horizon
@@ -26,8 +33,8 @@ Featuring pure `#000000` pills with single-pass `RectangularShadow` depth, zero 
 | :---: | :---: |
 | ![Media Popup](assets/screenshots/06-media-popup.png) | ![Calendar](assets/screenshots/07-calendar.png) |
 
-### Live Theme Switcher Carousel
-![Theme Switcher](assets/screenshots/08-theme-switcher.png)
+### Live Theme Switcher Carousel (7 Presets including Liquid Glass)
+![Theme Switcher](assets/screenshots/14-liquid-glass-themes.png)
 
 ### Settings & Interactive Control Center Grid Editor
 | Bar & Island Geometry | Drag-and-Resize Control Center Grid |
@@ -123,6 +130,7 @@ bind = SUPER, M, exec, qs ipc -c dynamite call dynamite toggleMedia
 bind = SUPER, D, exec, qs ipc -c dynamite call dynamite toggleCalendar
 bind = SUPER, V, exec, qs ipc -c dynamite call dynamite toggleClipboard
 bind = SUPER, T, exec, qs ipc -c dynamite call dynamite toggleThemeSwitcher
+bind = SUPER, G, exec, qs ipc -c dynamite call dynamite toggleLiquidGlass
 bind = SUPER, COMMA, exec, qs ipc -c dynamite call dynamite toggleSettings bar
 bind = SUPER SHIFT, S, exec, qs ipc -c dynamite call dynamite screenshotRegion
 bind = SUPER SHIFT, R, exec, qs ipc -c dynamite call dynamite toggleRecording

@@ -520,11 +520,11 @@ Item {
 
                         Row {
                             Layout.alignment: Qt.AlignHCenter
-                            spacing: 4
+                            spacing: 3
                             Repeater {
                                 model: modelData.swatches
                                 delegate: Rectangle {
-                                    width: 11; height: 11; radius: 5.5
+                                    width: 9; height: 9; radius: 4.5
                                     color: modelData
                                 }
                             }
