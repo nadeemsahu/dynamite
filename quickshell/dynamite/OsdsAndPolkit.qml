@@ -515,7 +515,11 @@ Item {
                     border.width: isSelected ? 2 : 1
 
                     ColumnLayout {
-                        anchors.centerIn: parent
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: 5
+                        anchors.rightMargin: 5
                         spacing: 12
 
                         Row {
@@ -532,13 +536,11 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            Layout.leftMargin: 6
-                            Layout.rightMargin: 6
                             horizontalAlignment: Text.AlignHCenter
                             elide: Text.ElideRight
                             text: modelData.name
                             font.family: Theme.fontFamily
-                            font.pixelSize: 10
+                            font.pixelSize: 9
                             font.weight: isSelected || isCurrent ? Font.DemiBold : Font.Normal
                             color: isSelected || isCurrent ? Theme.text : Theme.textDim
                         }

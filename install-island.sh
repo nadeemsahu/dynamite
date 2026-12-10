@@ -15,6 +15,10 @@ if [ -e ~/.config/quickshell/dynamite ]; then
 fi
 
 cp -r "$SRC/quickshell/dynamite" ~/.config/quickshell/dynamite
+if [ -f ~/.config/quickshell/dynamite.bak/settings.json ] && [ ! -f ~/.config/quickshell/dynamite/settings.json ]; then
+    cp ~/.config/quickshell/dynamite.bak/settings.json ~/.config/quickshell/dynamite/settings.json
+    echo "Preserved existing settings.json"
+fi
 cp "$SRC/fonts/"*.ttf ~/.local/share/fonts/
 
 if command -v fc-cache >/dev/null 2>&1; then

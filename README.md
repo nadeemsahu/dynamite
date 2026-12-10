@@ -15,6 +15,10 @@ Featuring pure `#000000` pills with single-pass `RectangularShadow` depth, an op
 | :---: | :---: |
 | ![Liquid Glass Control Center](assets/screenshots/12-liquid-glass-cc.png) | ![Liquid Glass Settings](assets/screenshots/15-liquid-glass-settings.png) |
 
+| Liquid Glass Display Sub-Page | Liquid Glass Calendar + Focus Timer |
+| :---: | :---: |
+| ![Liquid Glass Display](assets/screenshots/16-liquid-glass-display.png) | ![Liquid Glass Calendar](assets/screenshots/17-liquid-glass-calendar.png) |
+
 ### Classic Pitch-Black Mode — Idle 3-Satellite Island
 ![Idle Dynamic Island](assets/screenshots/01-idle.png)
 

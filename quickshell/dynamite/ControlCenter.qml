@@ -16,7 +16,7 @@ Item {
     implicitWidth: tilesGrid.implicitWidth + pad * 2
     implicitHeight: Math.max(360, tilesGrid.implicitHeight + pad * 2)
 
-    // Main Modular Bento Grid
+    // Main Modular Bento Grid (fade to 0 on sub-pages so tiles never bleed through translucent Liquid Glass)
     ControlCenterTiles {
         id: tilesGrid
         anchors.left: parent.left
@@ -24,10 +24,11 @@ Item {
         anchors.margins: root.pad
         backend: root.backend
         interactive: !root.subPageOpen
-        opacity: root.subPageOpen ? 0.25 : 1.0
+        opacity: root.subPageOpen ? 0.0 : 1.0
+        visible: opacity > 0.01
         scale: root.subPageOpen ? 0.97 : 1.0
 
-        Behavior on opacity { NumberAnimation { duration: Theme.animDuration(180) } }
+        Behavior on opacity { NumberAnimation { duration: Theme.animDuration(160) } }
         Behavior on scale { NumberAnimation { duration: Theme.animDuration(200); easing.type: Easing.OutCubic } }
     }
 

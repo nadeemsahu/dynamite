@@ -233,7 +233,7 @@ QtObject {
     // Panel widths
     property int calendarWidth: 360
     property int mediaPopupWidth: 440
-    property int themeSwitcherWidth: 720
+    property int themeSwitcherWidth: 740
     property int clipboardWidth: 460
     property int notificationWidth: 400
     property int polkitWidth: 420
@@ -293,7 +293,7 @@ QtObject {
         showHoverWorkspaces = false;
         calendarWidth = 360;
         mediaPopupWidth = 440;
-        themeSwitcherWidth = 720;
+        themeSwitcherWidth = 740;
         clipboardWidth = 460;
         notificationWidth = 400;
         albumTintStrength = 0.44;

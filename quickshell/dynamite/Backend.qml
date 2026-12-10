@@ -1126,16 +1126,26 @@ Item {
     }
     function lockNow() { closePopup(); if (!lockProc.running) lockProc.running = true; }
 
-    // Dynamic Hyprland layer blur rules for Liquid Glass (supports Hyprland 0.57+ Lua eval & classic layerrule)
+    // Dynamic Hyprland layer blur rules for Liquid Glass (debounced & race-free on rapid toggle / cold start)
     function applyGlassBlurRules() {
-        glassBlurProc.enable = Theme.liquidGlass;
-        if (glassBlurProc.running) glassBlurProc.running = false;
-        glassBlurProc.running = true;
+        if (!_settingsLoaded) return;
+        glassBlurDebounce.restart();
     }
 
     Connections {
         target: Theme
         function onLiquidGlassChanged() { root.applyGlassBlurRules(); }
+    }
+
+    Timer {
+        id: glassBlurDebounce
+        interval: 50
+        onTriggered: {
+            if (!glassBlurProc.running) {
+                glassBlurProc.enable = Theme.liquidGlass;
+                glassBlurProc.running = true;
+            }
+        }
     }
 
     Process {
@@ -1145,6 +1155,11 @@ Item {
             ? "hyprctl eval 'hl.layer_rule({ match = { namespace = \"dynamite-island\" }, blur = true, ignore_alpha = 0.30 }); hl.layer_rule({ match = { namespace = \"dynamite-settings\" }, blur = true, ignore_alpha = 0.30 })' >/dev/null 2>&1 || { hyprctl keyword layerrule 'blur, dynamite-island'; hyprctl keyword layerrule 'ignorealpha 0.30, dynamite-island'; hyprctl keyword layerrule 'blur, dynamite-settings'; hyprctl keyword layerrule 'ignorealpha 0.30, dynamite-settings'; } >/dev/null 2>&1 || true"
             : "hyprctl eval 'hl.layer_rule({ match = { namespace = \"dynamite-island\" }, blur = false }); hl.layer_rule({ match = { namespace = \"dynamite-settings\" }, blur = false })' >/dev/null 2>&1 || true"]
         stdout: StdioCollector {}
+        onExited: {
+            if (glassBlurProc.enable !== Theme.liquidGlass) {
+                glassBlurDebounce.restart();
+            }
+        }
     }
 
     Process {
@@ -1417,8 +1432,8 @@ Item {
         id: settingsFile
         path: root.settingsPath
         printErrors: false
-        onLoaded: { root.applySettingsJson(settingsFile.text()); root._settingsLoaded = true; }
-        onLoadFailed: root._settingsLoaded = true
+        onLoaded: { root.applySettingsJson(settingsFile.text()); root._settingsLoaded = true; root.applyGlassBlurRules(); }
+        onLoadFailed: { root._settingsLoaded = true; root.applyGlassBlurRules(); }
     }
 
     function applySettingsJson(raw) {
@@ -1542,6 +1557,5 @@ Item {
         if (!batteryFallbackProc.running) batteryFallbackProc.running = true;
         settingsFile.reload();
         rebuildNotifications();
-        applyGlassBlurRules();
     }
 }
